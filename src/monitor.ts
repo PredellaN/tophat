@@ -192,7 +192,11 @@ export const TopHatMonitor = GObject.registerClass(
         [this.color, this.useAccentColor] = this.updateColor();
       });
 
-      this.meter.connect('notify::vertical', () => {
+      const signalName =
+        'set_orientation' in St.BoxLayout.prototype
+          ? 'notify::orientation'
+          : 'notify::vertical';
+      this.meter.connect(signalName, () => {
         this.meter.reorient();
       });
     }
